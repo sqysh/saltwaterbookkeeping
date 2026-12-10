@@ -1,13 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "firebasestorage.googleapis.com",
-      },
-    ],
-  },
-};
+    formats: ['image/avif', 'image/webp']
+  }
+}
 
-export default nextConfig;
+export default nextConfig

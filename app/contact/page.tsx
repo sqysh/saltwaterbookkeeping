@@ -1,70 +1,98 @@
 import React, { Fragment } from 'react'
-import { envelopeIcon, mapMarkerIcon, phoneIcon } from '../lib/icons'
-import AwesomeIcon from '../components/common/AwesomeIcon'
-import Hero from '../components/elements/Hero'
-import LocationMap from '../components/common/LocationMap'
-import AnimatedText from '../components/common/AnimatedText'
+import { ArrowUpRight, Clock, Mail, MapPin, Phone, type LucideIcon } from 'lucide-react'
+import Hero from '@/components/elements/Hero'
+import ContactForm from './_components/ContactForm'
+import { pageMetadata } from '@/app/metadata'
+
+export const metadata = pageMetadata({
+  title: 'Contact Us',
+  description:
+    'Contact Saltwater Bookkeeping at 450B Paradise Rd, Swampscott, MA. Email Pam, call, or send a message to get help with your bookkeeping.',
+  path: '/contact'
+})
+
+const ADDRESS = '450B Paradise Rd #103, Swampscott, MA 01907'
+const DIRECTIONS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ADDRESS)}`
+
+const contactDetails: { icon: LucideIcon; label: string; value: string; href?: string }[] = [
+  {
+    icon: Mail,
+    label: 'Email',
+    value: 'pam@saltwaterbookkeeping.com',
+    href: 'mailto:pam@saltwaterbookkeeping.com'
+  },
+  { icon: Phone, label: 'Phone', value: '(978) 660-2798', href: 'tel:+19786602798' },
+  { icon: MapPin, label: 'Office', value: ADDRESS },
+  { icon: Clock, label: 'Hours', value: '9:00AM - 5:00PM' }
+]
 
 const Contact = () => {
   return (
     <Fragment>
-      <Hero src="/images/contact-us-bg.png" title="Contact Us" />
-      <div className="px-4 py-32">
-        <div className="max-w-screen-md lg:max-w-screen-lg xl:max-w-screen-1200 mx-auto w-full flex flex-col lg:flex-row gap-y-20 lg:gap-x-20">
-          <div className="w-full lg:w-1/2">
-            <span className="text-aquablue uppercase roboto-bold tracking-wide text-sm">
-              Need Any Help?
-            </span>
-            <AnimatedText text="Get in touch with us" className="mt-6" />
-            <p className="roboto-regular text-gray-600 dark:text-gray-400 mb-12 mt-4">
+      <Hero src="/images/contact-us-bg.webp" title="Contact Us" />
+      <section className="px-4 py-16 sm:py-20 lg:py-28">
+        <div className="max-w-1200 mx-auto grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-5">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-aqua">
+              Need any help?
+            </p>
+            <h2 className="mt-4 text-3xl sm:text-4xl font-bold leading-tight">
+              Get in touch with us
+            </h2>
+            <p className="mt-5 font-body leading-relaxed text-muted">
               Whether you have a question, need more information, or are ready to streamline your
               bookkeeping, we&apos;re here to help! Reach out today and let&apos;s simplify your
               financial journey.
             </p>
-            <div className="grid grid-cols-12 md:gap-4 mb-16 group">
-              <div className="col-span-3 bg-aqua-g w-12 h-12 md:w-20 md:h-20 flex items-center justify-center rounded-full">
-                <AwesomeIcon icon={envelopeIcon} className="w-5 h-5 md:w-8 md:h-8 text-white" />
-              </div>
-              <div className="col-span-9 flex flex-col justify-between">
-                <span className="text-lg poppins-bold mb-2">Email Us</span>
-                <span className="text-midnightabyss dark:text-white text-sm md:text-lg roboto-regular">
-                  pam@saltwaterbookkeeping.com
-                </span>
-              </div>
-            </div>
-            <div className="grid grid-cols-12 md:gap-4 mb-16 group">
-              <div className="col-span-3 bg-aqua-g w-12 h-12 md:w-20 md:h-20 flex items-center justify-center rounded-full">
-                <AwesomeIcon icon={phoneIcon} className="w-5 h-5 md:w-8 md:h-8 text-white" />
-              </div>
-              <div className="col-span-9 flex flex-col justify-between">
-                <span className="text-lg poppins-bold mb-2">Have any questions?</span>
-                <a
-                  href="tel:(781)3677809"
-                  className="text-midnightabyss dark:text-white text-sm md:text-lg roboto-regular"
-                >
-                  (978) 219-4339
-                </a>
-              </div>
-            </div>
-            <div className="grid grid-cols-12 md:gap-4 group">
-              <div className="col-span-3 bg-aqua-g w-12 h-12 md:w-20 md:h-20 flex items-center justify-center rounded-full">
-                <AwesomeIcon icon={mapMarkerIcon} className="w-5 h-5 md:w-8 md:h-8 text-white" />
-              </div>
-              <div className="col-span-9 flex flex-col justify-between">
-                <span className="text-lg poppins-bold mb-2">Bookkeeping on the North Shore</span>
-                <span className="text-midnightabyss dark:text-white text-sm md:text-lg roboto-regular">
-                  450B Paradise Rd #103, Swampsctott, MA 01907
-                </span>
-              </div>
-            </div>
+
+            <ul className="mt-10 divide-y divide-border rounded-2xl border border-border bg-surface">
+              {contactDetails.map(({ icon: Icon, label, value, href }) => (
+                <li key={label} className="flex items-start gap-4 p-5">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-aqua/10 text-aqua">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-subtle">
+                      {label}
+                    </p>
+                    <div className="mt-1 font-body text-white break-words">
+                      {href ? (
+                        <a href={href} className="transition-colors hover:text-aqua">
+                          {value}
+                        </a>
+                      ) : (
+                        value
+                      )}
+                      {label === 'Office' && (
+                        <a
+                          href={DIRECTIONS_URL}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-2 flex w-fit items-center gap-1 text-sm font-semibold text-aqua transition-colors hover:text-white"
+                        >
+                          Get directions
+                          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
-          <div className="w-full lg:w-1/2">
-            <div className="relative w-full h-full aspect-square">
-              <LocationMap latitude={42.4709} longitude={-70.9176} />
+
+          <div className="lg:col-span-7">
+            <div className="rounded-2xl border border-border bg-elevated p-5 shadow-panel sm:p-10">
+              <h2 className="text-2xl font-semibold">Send Pam a message</h2>
+              <p className="mt-2 font-body text-sm text-muted">
+                Fill out the form and your message goes straight to her inbox.
+              </p>
+              <div className="my-8 h-px bg-border" />
+              <ContactForm />
             </div>
           </div>
         </div>
-      </div>
+      </section>
     </Fragment>
   )
 }

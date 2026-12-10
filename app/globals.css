@@ -1,109 +1,234 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------ */
+/* Theme                                                               */
+/* The site is dark-only; every color comes from these tokens.         */
+/* ------------------------------------------------------------------ */
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-  --text: #282828;
-  --scrollbar: #888;
-  --track: #fff;
+  color-scheme: dark;
+
+  --background: #111111;
+  --surface: #181818;
+  --elevated: #232323;
+  --border: #343434;
+  --foreground: #ffffff;
+  --muted: #bbbbbb;
+  --subtle: #8c8c8c; /* 4.5:1+ on every surface */
+
+  --aqua: #00a8b9;
+  --aqua-strong: #0074a6;
+  --aqua-deep: #16a085;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #111;
-    --foreground: #ededed;
-    --text: #fff;
-    --scrollbar: #222;
-    --track: #111;
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-elevated: var(--elevated);
+  --color-border: var(--border);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-aqua: var(--aqua);
+  --color-aqua-strong: var(--aqua-strong);
+  --color-aqua-deep: var(--aqua-deep);
+
+  /* Loaded with next/font in app/layout.tsx */
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-roboto), ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme {
+  --breakpoint-1200: 1200px;
+  --breakpoint-1400: 1400px;
+
+  --container-1200: 1200px;
+
+  --text-15: 0.9375rem;
+  --text-17: 1.0625rem;
+
+  --shadow-card: 0 10px 60px rgba(0, 0, 0, 0.1);
+  --shadow-panel: 0 11px 34px rgba(0, 0, 0, 0.25);
+
+  --animate-fade-in: fade-in 300ms ease-in-out;
+  --animate-tilt: tilt 375ms ease-in-out forwards;
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes tilt {
+    0% {
+      transform: rotate(0deg);
+    }
+    40% {
+      transform: rotate(30deg);
+    }
+    100% {
+      transform: rotate(0deg);
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+
+@layer base {
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+
+  /* Tailwind v4 dropped the pointer cursor on buttons */
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--text);
-  font-family: "Poppins", serif;
-  font-weight: 400;
-  font-style: normal;
+/* ------------------------------------------------------------------ */
+/* Background images                                                   */
+/* ------------------------------------------------------------------ */
+
+@utility bg-aqua-gradient {
+  background-image: linear-gradient(to bottom, var(--aqua-deep), var(--aqua));
 }
 
-@layer utilities {
-  .dark-admin-input:-webkit-autofill {
-    -webkit-box-shadow: 0 0 0 1000px #12111c inset !important;
-    box-shadow: 0 0 0 1000px #12111c inset !important;
-    -webkit-text-fill-color: #fff !important;
-    color: #fff !important;
-    background-color: #12111c !important;
-    background-clip: border-box !important;
-    transition: background-color 5000s ease-in-out 0s !important;
-  }
-  .light-admin-input:-webkit-autofill {
-    -webkit-box-shadow: 0 0 0 1000px #fff inset !important;
-    box-shadow: 0 0 0 1000px #fff inset !important;
-    -webkit-text-fill-color: #282828 !important;
-    color: #282828 !important;
-    background-color: #fff !important;
-    background-clip: border-box !important;
-    transition: background-color 5000s ease-in-out 0s !important;
-  }
+@utility bg-sphere {
+  background-image: url('/images/sphere-dark.webp');
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-}
-
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-.no-scrollbar {
+@utility no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
-}
 
-.t-1 {
-  background-image: url("/images/t-1.png");
-  background-size: cover;
-  background-repeat: no-repeat;
-  position: absolute;
-  width: 1114px;
-  height: 727px;
-  left: 0;
-  bottom: 0;
-  z-index: 10;
-}
-
-.t-2 {
-  background-image: url("/images/t-2.png");
-  background-size: cover;
-  background-repeat: no-repeat;
-  position: absolute;
-  width: 200px;
-  height: 200px;
-  right: 0;
-  top: 0;
-  z-index: 10;
-}
-.who-we-are-img {
-  background-image: url("/images/who-we-are.png");
-  background-size: cover;
-  background-repeat: no-repeat;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  aspect-ratio: 1/1;
-}
-
-@media screen and (max-height: 1025px) {
-  .admin-testimonial-modal {
-    height: calc(100dvh - 200px);
+  &::-webkit-scrollbar {
+    display: none;
   }
 }
-@media screen and (max-height: 520px) {
-  .admin-testimonial-modal {
-    height: calc(100dvh);
+
+/* ------------------------------------------------------------------ */
+/* Components                                                          */
+/* ------------------------------------------------------------------ */
+
+@layer components {
+  .t-1 {
+    background-image: url('/images/t-1.webp');
+    background-size: cover;
+    background-repeat: no-repeat;
+    position: absolute;
+    width: 1114px;
+    height: 727px;
+    left: 0;
+    bottom: 0;
+    z-index: 10;
+  }
+
+  .t-2 {
+    background-image: url('/images/t-2.webp');
+    background-size: cover;
+    background-repeat: no-repeat;
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    right: 0;
+    top: 0;
+    z-index: 10;
+  }
+
+  .who-we-are-img {
+    background-image: url('/images/who-we-are.webp');
+    background-size: cover;
+    background-repeat: no-repeat;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    aspect-ratio: 1/1;
+  }
+
+  /* Button whose white background wipes in from the left on hover */
+  .clip-slide-left-right::before {
+    content: '';
+    position: absolute;
+    inset: 0 100% 0 -100%;
+    z-index: -1;
+    background-color: white;
+    transition:
+      left 0.4s ease-in,
+      right 0.4s ease-out;
+  }
+
+  .clip-slide-left-right:hover::before {
+    left: 0;
+    right: 0;
+  }
+
+  .clip-slide-left-right:hover span,
+  .clip-slide-left-right:hover svg {
+    z-index: 1;
+    color: var(--aqua-strong); /* aqua on white is too low-contrast */
+    transition: color 0.4s ease-in;
+  }
+
+
+  /* Wave that rises through a card on hover */
+  .wave-container {
+    position: absolute;
+    inset: 0;
+  }
+
+  .wave-inner-container {
+    position: relative;
+    width: 100%;
+    height: 120%;
+    overflow: hidden;
+    backface-visibility: hidden;
+    transform: translate3d(0, 0, 0);
+  }
+
+  .wave {
+    background-color: var(--aqua-strong);
+    opacity: 0.4;
+    position: absolute;
+    top: 110%;
+    height: 300%;
+    width: 200%;
+    border-radius: 38%;
+    left: -50%;
+    transform: rotate(360deg);
+    transition: all 2.5s ease;
+  }
+
+  .card-container:hover .wave {
+    top: -10%;
+    animation: rotate-full 2.5s ease forwards;
   }
 }
+
+@keyframes rotate-full {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
