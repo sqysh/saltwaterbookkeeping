@@ -87,7 +87,7 @@ const Footer = () => {
           <span className="uppercase text-muted text-sm font-body">
             &copy; {new Date().getFullYear()} -{' '}
             <a
-              href="https://www.sqysh.com"
+              href="https://www.sqysh.com/?utm_source=saltwaterbookkeeping&utm_medium=referral&utm_campaign=client_footer"
               target="_blank"
               rel="noopener"
               className="text-aqua cursor-pointer duration-300"

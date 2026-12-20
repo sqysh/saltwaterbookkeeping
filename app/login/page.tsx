@@ -49,7 +49,7 @@ const Login = () => {
             <p>
               Sign-in is getting an upgrade. Please reach out to{' '}
               <Link
-                href="https://www.sqysh.com"
+                href="https://www.sqysh.com/?utm_source=saltwaterbookkeeping&utm_medium=referral&utm_campaign=login_page"
                 target="_blank"
                 className="font-semibold text-aqua hover:underline"
               >
