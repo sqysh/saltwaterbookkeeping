@@ -86,12 +86,14 @@ const Footer = () => {
         <div className="flex items-center justify-between">
           <span className="uppercase text-muted text-sm font-body">
             &copy; {new Date().getFullYear()} -{' '}
-            <span
-              onClick={() => window.open('https://sqysh.io', '_blank')}
+            <a
+              href="https://www.sqysh.com"
+              target="_blank"
+              rel="noopener"
               className="text-aqua cursor-pointer duration-300"
             >
-              Sqysh
-            </span>
+              Website by Sqysh
+            </a>
           </span>
         </div>
       </div>
